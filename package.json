@@ -1,0 +1,23 @@
+{
+  "name": "trouve-perdu",
+  "version": "1.0.0",
+  "description": "Application web de petites annonces d'objets perdus ou trouvés sur un campus",
+  "main": "backend/src/app.js",
+  "scripts": {
+    "start": "cd backend && node src/app.js",
+    "dev": "cd backend && node --watch src/app.js"
+  },
+  "keywords": [
+    "lost",
+    "found",
+    "campus"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^8.24.11"
+  }
+}

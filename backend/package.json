@@ -1,0 +1,19 @@
+{
+  "name": "trouve-perdu-backend",
+  "version": "1.0.0",
+  "description": "API backend pour l'application Trouvé / Perdu",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^8.0.0"
+  }
+}
