@@ -38,10 +38,16 @@ function escapeRegex(text) {
 }
 
 // --- Contrôleurs ---
-
+if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+  return res.status(400).json({ message: 'Corps de requête JSON invalide' });
+}
 // POST /api/items
 exports.createItem = async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+      return res.status(400).json({ message: 'Corps de requête JSON invalide' });
+    }
+
     const bodyKeys = Object.keys(req.body);
 
     // Vérifier les champs interdits (RM03)
@@ -60,7 +66,7 @@ exports.createItem = async (req, res) => {
 
     // Vérifier les champs obligatoires
     if (title === undefined || description === undefined || type === undefined ||
-        category === undefined || location === undefined || eventDate === undefined) {
+      category === undefined || location === undefined || eventDate === undefined) {
       return res.status(400).json({ message: 'Tous les champs sont obligatoires (title, description, type, category, location, eventDate)' });
     }
 
@@ -158,6 +164,10 @@ exports.updateItem = async (req, res) => {
     // Valider l'identifiant
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: 'Identifiant invalide' });
+    }
+
+    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+      return res.status(400).json({ message: 'Corps de requête JSON invalide' });
     }
 
     const bodyKeys = Object.keys(req.body);
