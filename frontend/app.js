@@ -34,7 +34,13 @@ function showMessage(text, type) {
 }
 
 function getErrorMessage(error) {
-  return error.response?.data?.message || 'Une erreur est survenue';
+  if (error.response?.data?.message) {
+    return error.response.data.message;
+  }
+  if (error.request) {
+    return 'Impossible de contacter le serveur (http://localhost:3000). Vérifiez que le backend est démarré.';
+  }
+  return 'Une erreur est survenue';
 }
 
 // --- Chargement des annonces ---
@@ -55,12 +61,16 @@ async function loadItems() {
 
 // --- Rendu de la liste ---
 function renderItems(items) {
+  itemsList.replaceChildren();
+
   if (items.length === 0) {
-    itemsList.innerHTML = '<div class="empty-state">Aucune annonce trouvée.</div>';
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.textContent = 'Aucune annonce trouvée.';
+    itemsList.appendChild(empty);
     return;
   }
 
-  itemsList.innerHTML = '';
   items.forEach((item) => {
     const id = item._id ?? item.id;
     const card = document.createElement('div');
@@ -100,11 +110,19 @@ function renderItems(items) {
     meta.className = 'item-meta';
 
     const catLabel = { electronique: 'Électronique', document: 'Document', vetement: 'Vêtement', cle: 'Clé', autre: 'Autre' };
-    meta.innerHTML =
-      '<span>📂 ' + (catLabel[item.category] || item.category) + '</span>' +
-      '<span>📍 ' + escapeHtml(item.location) + '</span>' +
-      '<span>📅 ' + formatDate(item.eventDate) + '</span>' +
-      (item.returnedAt ? '<span>✅ Restitué le ' + formatDate(item.returnedAt) + '</span>' : '');
+    const metaParts = [
+      '📂 ' + (catLabel[item.category] || item.category),
+      '📍 ' + item.location,
+      '📅 ' + formatDate(item.eventDate),
+    ];
+    if (item.returnedAt) {
+      metaParts.push('✅ Restitué le ' + formatDate(item.returnedAt));
+    }
+    metaParts.forEach((text) => {
+      const span = document.createElement('span');
+      span.textContent = text;
+      meta.appendChild(span);
+    });
     card.appendChild(meta);
 
     // Actions
@@ -136,12 +154,6 @@ function renderItems(items) {
     card.appendChild(actions);
     itemsList.appendChild(card);
   });
-}
-
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
 }
 
 function formatDate(dateStr) {

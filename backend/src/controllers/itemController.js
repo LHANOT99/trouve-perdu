@@ -38,9 +38,7 @@ function escapeRegex(text) {
 }
 
 // --- Contrôleurs ---
-if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
-  return res.status(400).json({ message: 'Corps de requête JSON invalide' });
-}
+
 // POST /api/items
 exports.createItem = async (req, res) => {
   try {
